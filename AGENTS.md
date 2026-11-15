@@ -15,7 +15,7 @@ or in a commit message (see rule 2).
 | Live | https://mrtozdgn.github.io/portfolio/ | https://mrtozdgn.github.io/travels/ |
 | Purpose | Flagship. Mert gets jobs from this page. | A visual record of places he has been. |
 | Bar | Ruthless. Most photos fail. | Moderate. Good, sharp, shows the place. |
-| Size | 16 photos | 104 place photos + 11 cars |
+| Size | 18 photos | 126 place photos + 13 cars |
 | Layout | One flat gallery in random order, no categories | Map view (landing) + Grid view filtered by city, plus a Cars button |
 
 Both are plain static HTML/CSS/JS on GitHub Pages, deployed from `main` at the repo
@@ -105,7 +105,8 @@ reintroduce a fixed order unless he asks.
 03 tuxedo-man-crowd-bruges-bw       09 highway-sunset-overpass        15 accordion-player-ghent
 04 boat-silhouette-bw               10 stormy-beach-mountains         16 graffiti-alley-radial-drag-ghent
 05 pipe-smoking-cyclist-bruges      11 cappadocia-blue-rock
-06 abbey-doorway-canon-bw           12 cappadocia-ridge-hiker
+06 abbey-doorway-canon-bw           12 cappadocia-ridge-hiker         17 black-cat-leather-jacket-liege
+                                                                      18 meuse-silhouette-liege
 ```
 
 Removed from main in Nov 2026 at Mert's request (don't re-add): the Anıtkabir honour
@@ -146,8 +147,8 @@ art photo that happens to have been shot there. Landmarks, streets, canals,
 architecture, local colour. Prefer sharp, well-composed frames that represent the
 city well over adequate snapshots. Candid strangers are fine, personal photos are not.
 
-**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Istanbul 17, Ankara 7,
-Cappadocia 12, Antalya 7, Izmir 1, Cars 11.
+**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Istanbul 17, Ankara 7,
+Cappadocia 12, Antalya 7, Izmir 1, Cars 13.
 
 **Order.** Random. Since November 2026 `app.js` shuffles all photos on every page
 load, because Mert didn't like any hand-picked arrangement. The order of `<figure>`
@@ -209,6 +210,9 @@ beside it (Mert didn't want Cars among the city pills). The button is labelled
   button returns to the whole map.
 - Links: `#map/belgium`, `#map/turkey/istanbul`. A plain URL is the Europe view. A
   photo link (`#ghent/...`) opens the Grid view behind the photo.
+- Liège (added Nov 2026): the `data-city` key is `liege` (ASCII, for URLs); the display
+  name "Liège" comes from `NAMES` in `app.js`. Hover photo: the Montagne de Bueren stairs.
+  The grain in the sky of the Meuse silhouette is intentional.
 - Cars are not on the map. The Cars button switches to the grid with the Cars filter.
 - **Hover photo:** each city pin's hover preview is a fixed, iconic photo that Mert
   chose (`COVER` in `map.js`). Show him options and ask before setting one for a new

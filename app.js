@@ -24,7 +24,8 @@ document.getElementById("year").textContent = new Date().getFullYear();
   const allTags = Array.from(new Set(figures.map((f) => f.dataset.city))).sort();
   const cities = allTags.filter((tag) => tag !== "cars");
   const hasCars = allTags.includes("cars");
-  const labelOf = (city) => city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+  const NAMES = { liege: "Liège" }; // keys stay ASCII for URLs; display names here
+  const labelOf = (city) => NAMES[city] || city.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   cities.forEach((city) => {
     const btn = document.createElement("button");

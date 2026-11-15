@@ -7,13 +7,13 @@
 // must match the data-city value used in index.html.
 window.TravelsMap = (function () {
   const COUNTRIES = {
-    belgium: { id: "056", name: "Belgium", cities: ["ghent", "brugge", "antwerp", "leuven", "brussels"] },
+    belgium: { id: "056", name: "Belgium", cities: ["ghent", "brugge", "antwerp", "leuven", "brussels", "liege"] },
     turkey: { id: "792", name: "Türkiye", cities: ["istanbul", "ankara", "cappadocia", "antalya", "izmir"] },
   };
   // [longitude, latitude]; Cappadocia is pinned at Göreme.
   const CITY_AT = {
     ghent: [3.7174, 51.0543], brugge: [3.2247, 51.2093], antwerp: [4.4025, 51.2194],
-    leuven: [4.7005, 50.8798], brussels: [4.3517, 50.8503],
+    leuven: [4.7005, 50.8798], brussels: [4.3517, 50.8503], liege: [5.5797, 50.6326],
     istanbul: [28.9784, 41.0082], ankara: [32.8597, 39.9334], cappadocia: [34.829, 38.6431],
     antalya: [30.7133, 36.8969], izmir: [27.1428, 38.4237],
   };
@@ -26,6 +26,7 @@ window.TravelsMap = (function () {
     antwerp: "02-antwerpen-centraal-facade",
     leuven: "04-university-library-tower",
     brussels: "03-manneken-pis",
+    liege: "01-montagne-de-bueren-stairs",
     istanbul: "11-galata-bridge-new-mosque",
     ankara: "05-highway-sunset-overpass",
     cappadocia: "08-valley-sunset",
