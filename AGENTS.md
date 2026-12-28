@@ -382,14 +382,13 @@ After pushing, also confirm:
 
 ## 11. Known issues
 
+The main portfolio's link preview (`og:image`) is the Prague lamplighter, chosen by Mert
+(Dec 2026). It uses an absolute URL; keep it that way. If that photo is renamed, update it.
+
 Don't fix these without Mert's OK:
 
-1. **Broken link preview on the main portfolio:** `og:image` points to
-   `images/large/01-ginger-cat-istanbul.jpg`, which no longer exists (the cat was cut
-   from main). Pick a current photo with Mert. Open Graph images also generally need an
-   absolute URL.
-2. **GIF dimensions:** `13-tower-lamppost-animation.gif` declares its thumbnail size
+1. **GIF dimensions:** `13-tower-lamppost-animation.gif` declares its thumbnail size
    (600x900) rather than its large size (1067x1600). The ratio is the same, so it
    displays correctly.
-3. **Stale README sections:** the main `README.md` still describes the old sectioned
+2. **Stale README sections:** the main `README.md` still describes the old sectioned
    gallery and `<figure class="shot">`. Trust this file over that README.
