@@ -15,7 +15,7 @@ or in a commit message (see rule 2).
 | Live | https://mrtozdgn.github.io/portfolio/ | https://mrtozdgn.github.io/travels/ |
 | Purpose | Flagship. Mert gets jobs from this page. | A visual record of places he has been. |
 | Bar | Ruthless. Most photos fail. | Moderate. Good, sharp, shows the place. |
-| Size | 18 photos | 126 place photos + 13 cars |
+| Size | 21 photos | 168 place photos + 14 cars |
 | Layout | One flat gallery in random order, no categories | Map view (landing) + Grid view filtered by city, plus a Cars button |
 
 Both are plain static HTML/CSS/JS on GitHub Pages, deployed from `main` at the repo
@@ -107,6 +107,9 @@ reintroduce a fixed order unless he asks.
 05 pipe-smoking-cyclist-bruges      11 cappadocia-blue-rock
 06 abbey-doorway-canon-bw           12 cappadocia-ridge-hiker         17 black-cat-leather-jacket-liege
                                                                       18 meuse-silhouette-liege
+                                                                      19 lamplighter-silhouette-prague
+                                                                      20 memory-void-jewish-museum-berlin
+                                                                      21 night-walker-berlin
 ```
 
 Removed from main in Nov 2026 at Mert's request (don't re-add): the Anıtkabir honour
@@ -147,8 +150,8 @@ art photo that happens to have been shot there. Landmarks, streets, canals,
 architecture, local colour. Prefer sharp, well-composed frames that represent the
 city well over adequate snapshots. Candid strangers are fine, personal photos are not.
 
-**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Istanbul 17, Ankara 7,
-Cappadocia 12, Antalya 7, Izmir 1, Cars 13.
+**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Berlin 18, Prague 15, Stockholm 9, Istanbul 17, Ankara 7,
+Cappadocia 12, Antalya 7, Izmir 1, Cars 14.
 
 **Order.** Random. Since November 2026 `app.js` shuffles all photos on every page
 load, because Mert didn't like any hand-picked arrangement. The order of `<figure>`
@@ -213,6 +216,12 @@ beside it (Mert didn't want Cars among the city pills). The button is labelled
 - Liège (added Nov 2026): the `data-city` key is `liege` (ASCII, for URLs); the display
   name "Liège" comes from `NAMES` in `app.js`. Hover photo: the Montagne de Bueren stairs.
   The grain in the sky of the Meuse silhouette is intentional.
+- Germany, Czechia and Sweden added Dec 2026 (one city each: Berlin, Prague, Stockholm).
+  Hover photos: Berlin TV Tower over the Rotes Rathaus, Prague Castle and Charles Bridge,
+  the Stockholm steamer at night. The opening frame reaches north to Stockholm. Country
+  labels that collide or fall off the edge get an anchor in `COUNTRY_LABEL_AT` in `map.js`.
+  Museum-exhibit cars (a Porsche in Berlin, a Bugatti in Prague) were left out of Automotive,
+  same as the Japan showroom cars.
 - Cars are not on the map. The Cars button switches to the grid with the Cars filter.
 - **Hover photo:** each city pin's hover preview is a fixed, iconic photo that Mert
   chose (`COVER` in `map.js`). Show him options and ask before setting one for a new

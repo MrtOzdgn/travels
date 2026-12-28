@@ -9,6 +9,9 @@ window.TravelsMap = (function () {
   const COUNTRIES = {
     belgium: { id: "056", name: "Belgium", cities: ["ghent", "brugge", "antwerp", "leuven", "brussels", "liege"] },
     turkey: { id: "792", name: "Türkiye", cities: ["istanbul", "ankara", "cappadocia", "antalya", "izmir"] },
+    germany: { id: "276", name: "Germany", cities: ["berlin"] },
+    czechia: { id: "203", name: "Czechia", cities: ["prague"] },
+    sweden: { id: "752", name: "Sweden", cities: ["stockholm"] },
   };
   // [longitude, latitude]; Cappadocia is pinned at Göreme.
   const CITY_AT = {
@@ -16,6 +19,7 @@ window.TravelsMap = (function () {
     leuven: [4.7005, 50.8798], brussels: [4.3517, 50.8503], liege: [5.5797, 50.6326],
     istanbul: [28.9784, 41.0082], ankara: [32.8597, 39.9334], cappadocia: [34.829, 38.6431],
     antalya: [30.7133, 36.8969], izmir: [27.1428, 38.4237],
+    berlin: [13.405, 52.52], prague: [14.4378, 50.0755], stockholm: [18.0686, 59.3293],
   };
   // The photo shown when hovering a city pin: an iconic scene, chosen by Mert
   // (Nov 2026). File name without extension, inside images/<city>/. Ask him
@@ -32,6 +36,9 @@ window.TravelsMap = (function () {
     cappadocia: "08-valley-sunset",
     antalya: "01-stormy-beach-mountains",
     izmir: "01-boat-silhouette-bw",
+    berlin: "04-tv-tower-rotes-rathaus",
+    prague: "05-castle-charles-bridge-gull",
+    stockholm: "04-steamer-harbour-night",
   };
 
   // Which side of the pin each label sits on, so close neighbours don't overlap
@@ -39,6 +46,12 @@ window.TravelsMap = (function () {
   const LABEL_SIDE = {
     brugge: "above", ghent: "below", brussels: "below",
     istanbul: "above", izmir: "below",
+  };
+
+  // Country label anchors [lon, lat] where the shape's centre doesn't work:
+  // Belgium and Germany sit too close, and Sweden's centre is off the top edge.
+  const COUNTRY_LABEL_AT = {
+    belgium: [1.6, 50.9], germany: [10.6, 52.5], czechia: [16.2, 49.25], sweden: [15.6, 62.3],
   };
 
   const LIBS = [
@@ -207,8 +220,8 @@ window.TravelsMap = (function () {
   function project() {
     const W = frame.clientWidth, H = frame.clientHeight;
     svg.attr("viewBox", `0 0 ${W} ${H}`);
-    // Starting frame: from Belgium to eastern Türkiye, with a little room around.
-    const box = { type: "MultiPoint", coordinates: [[-1, 35.5], [45.5, 36], [-1, 54.5], [44, 52.5], [22, 56]] };
+    // Starting frame: Belgium to eastern Türkiye, north to Stockholm, with a little room around.
+    const box = { type: "MultiPoint", coordinates: [[-1, 35.5], [45.5, 36], [-1, 54.5], [44, 52.5], [10, 64], [24, 64]] };
     projection = d3.geoAzimuthalEqualArea().rotate([-22, -46]).clipAngle(90)
       .fitExtent([[24, 24], [W - 24, H - 24]], box);
     // Only draw what can ever be panned into view (a little beyond the pan limit),
@@ -232,14 +245,15 @@ window.TravelsMap = (function () {
     ["Adriatic Sea", [15.4, 43.1]], ["Tyrrhenian Sea", [11.8, 39.8]],
   ];
   const NAMES = [
-    ["France", [2.6, 46.8]], ["Germany", [10.3, 51.2]], ["Netherlands", [5.7, 52.35]],
+    ["France", [2.6, 46.8]], ["Netherlands", [5.7, 52.35]],
     ["United Kingdom", [-1.9, 52.6]], ["Italy", [12.4, 43.2]], ["Spain", [-3.6, 40.2]],
-    ["Switzerland", [8.2, 46.8]], ["Austria", [14.4, 47.6]], ["Czechia", [15.4, 49.8]],
+    ["Switzerland", [8.2, 46.8]], ["Austria", [14.4, 47.6]],
     ["Poland", [19.3, 52.1]], ["Hungary", [19.4, 47.2]], ["Romania", [25, 45.9]],
     ["Serbia", [20.8, 44]], ["Bulgaria", [25.3, 42.7]], ["Greece", [22.2, 39.5]],
     ["Ukraine", [31.2, 49]], ["Georgia", [43.6, 42.2]], ["Armenia", [44.9, 40.25]],
     ["Syria", [38.5, 35]], ["Iraq", [43.3, 33.6]], ["Cyprus", [33.1, 35.05]],
-    ["Luxembourg", [6.1, 49.75]],
+    ["Luxembourg", [6.1, 49.75]], ["Denmark", [9.3, 56.1]], ["Norway", [9.5, 61.4]],
+    ["Finland", [26.2, 62.6]], ["Estonia", [25.8, 58.7]], ["Latvia", [25.2, 56.9]],
   ];
   let atlasEl, scaleEl;
   function buildAtlasDetails() {
@@ -279,7 +293,9 @@ window.TravelsMap = (function () {
       el._xy = projection(el._at); overlayEls.push(el);
     });
     labelsEl.querySelectorAll(".country-label").forEach((el) => {
-      el._xy = path.centroid(features.find((x) => x.id === COUNTRIES[el.dataset.k].id)); overlayEls.push(el);
+      const at = COUNTRY_LABEL_AT[el.dataset.k];
+      el._xy = at ? projection(at) : path.centroid(features.find((x) => x.id === COUNTRIES[el.dataset.k].id));
+      overlayEls.push(el);
     });
     pinsEl.querySelectorAll(".pin").forEach((el) => {
       el._xy = projection(CITY_AT[el.dataset.city]); overlayEls.push(el);
