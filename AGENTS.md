@@ -15,7 +15,7 @@ or in a commit message (see rule 2).
 | Live | https://mrtozdgn.github.io/portfolio/ | https://mrtozdgn.github.io/travels/ |
 | Purpose | Flagship. Mert gets jobs from this page. | A visual record of places he has been. |
 | Bar | Ruthless. Most photos fail. | Moderate. Good, sharp, shows the place. |
-| Size | 21 photos | 168 place photos + 14 cars |
+| Size | 17 photos | 167 place photos + 15 cars |
 | Layout | One flat gallery in random order, no categories | Map view (landing) + Grid view filtered by city, plus a Cars button |
 
 Both are plain static HTML/CSS/JS on GitHub Pages, deployed from `main` at the repo
@@ -100,17 +100,18 @@ reintroduce a fixed order unless he asks.
 **Rank list:**
 
 ```
-01 man-on-bench-bw                  07 hand-reaching-horse-bridle-bw  13 cappadocia-valley-road
-02 smoking-fisherman-galata-bridge  08 night-motorcyclist             14 golden-sunset-rocks
-03 tuxedo-man-crowd-bruges-bw       09 highway-sunset-overpass        15 accordion-player-ghent
-04 boat-silhouette-bw               10 stormy-beach-mountains         16 graffiti-alley-radial-drag-ghent
-05 pipe-smoking-cyclist-bruges      11 cappadocia-blue-rock
-06 abbey-doorway-canon-bw           12 cappadocia-ridge-hiker         17 black-cat-leather-jacket-liege
-                                                                      18 meuse-silhouette-liege
-                                                                      19 lamplighter-silhouette-prague
-                                                                      20 memory-void-jewish-museum-berlin
-                                                                      21 night-walker-berlin
+01 man-on-bench-bw                  07 hand-reaching-horse-bridle-bw  13 black-cat-leather-jacket-liege
+02 smoking-fisherman-galata-bridge  08 highway-sunset-overpass        14 meuse-silhouette-liege
+03 tuxedo-man-crowd-bruges-bw       09 stormy-beach-mountains         15 lamplighter-silhouette-prague
+04 boat-silhouette-bw               10 cappadocia-ridge-hiker         16 memory-void-jewish-museum-berlin
+05 pipe-smoking-cyclist-bruges      11 accordion-player-ghent         17 night-walker-berlin
+06 abbey-doorway-canon-bw           12 graffiti-alley-radial-drag-ghent
 ```
+
+Cut from main on 29 Dec 2026 at Mert's request, all still on Travels: the night
+motorcyclist (moved from Ankara to Automotive), the Cappadocia blue rocks and valley
+road (Cappadocia), the golden sunset rocks (Antalya). He chose to keep the Meuse
+silhouette despite it being the fourth silhouette.
 
 Removed from main in Nov 2026 at Mert's request (don't re-add): the Anıtkabir honour
 guards (still on Travels, Ankara), the racehorse with the red jockey, and the grey
@@ -121,7 +122,7 @@ cat (kept on Travels).
 
 **Benchmarks.** The strongest frames are the man on the bench, the pipe-smoking
 cyclist, the accordion player and the smoking fisherman: each has one clear human anchor you can read at a
-glance. The weaker end is now the night motorcyclist and the sunset rocks.
+glance. After the Dec 2026 cut, the weaker end is the stormy beach and the highway sunset.
 Slot numbers don't track this exactly, because the order also balances genre. Use
 these frames as the comparison when you judge whether something is "on par".
 
@@ -150,8 +151,8 @@ art photo that happens to have been shot there. Landmarks, streets, canals,
 architecture, local colour. Prefer sharp, well-composed frames that represent the
 city well over adequate snapshots. Candid strangers are fine, personal photos are not.
 
-**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Berlin 18, Prague 15, Stockholm 9, Istanbul 17, Ankara 7,
-Cappadocia 12, Antalya 7, Izmir 1, Cars 14.
+**Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Berlin 18, Prague 15, Stockholm 9, Istanbul 17, Ankara 6,
+Cappadocia 12, Antalya 7, Izmir 1, Cars 15.
 
 **Order.** Random. Since November 2026 `app.js` shuffles all photos on every page
 load, because Mert didn't like any hand-picked arrangement. The order of `<figure>`

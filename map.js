@@ -32,7 +32,7 @@ window.TravelsMap = (function () {
     brussels: "03-manneken-pis",
     liege: "01-montagne-de-bueren-stairs",
     istanbul: "11-galata-bridge-new-mosque",
-    ankara: "05-highway-sunset-overpass",
+    ankara: "04-highway-sunset-overpass",
     cappadocia: "08-valley-sunset",
     antalya: "01-stormy-beach-mountains",
     izmir: "01-boat-silhouette-bw",
