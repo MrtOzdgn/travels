@@ -15,7 +15,7 @@ or in a commit message (see rule 2).
 | Live | https://mrtozdgn.github.io/portfolio/ | https://mrtozdgn.github.io/travels/ |
 | Purpose | Flagship. Mert gets jobs from this page. | A visual record of places he has been. |
 | Bar | Ruthless. Most photos fail. | Moderate. Good, sharp, shows the place. |
-| Size | 17 photos | 167 place photos + 15 cars |
+| Size | 17 photos | 170 place photos + 15 cars |
 | Layout | One flat gallery in random order, no categories | Map view (landing) + Grid view filtered by city, plus a Cars button |
 
 Both are plain static HTML/CSS/JS on GitHub Pages, deployed from `main` at the repo
@@ -152,7 +152,7 @@ architecture, local colour. Prefer sharp, well-composed frames that represent th
 city well over adequate snapshots. Candid strangers are fine, personal photos are not.
 
 **Current counts:** Ghent 22, Brugge 16, Antwerp 11, Leuven 7, Brussels 4, Liège 22, Berlin 18, Prague 15, Stockholm 9, Istanbul 17, Ankara 6,
-Cappadocia 12, Antalya 7, Izmir 1, Cars 15.
+Cappadocia 12, Antalya 7, Izmir 4, Cars 15.
 
 **Order.** Random. Since November 2026 `app.js` shuffles all photos on every page
 load, because Mert didn't like any hand-picked arrangement. The order of `<figure>`
